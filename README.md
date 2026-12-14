@@ -6,23 +6,26 @@
 
 English | [中文](README_ZH.md)
 
-## Overview
+Review an Xbench QA report when you **don’t yet know which rows are false positives**. A language model flags candidates for a reviewer. If you already have a marked reference workbook, use [Xbench FP Remover](https://github.com/freanocank/xbench-fp-remover) to apply those decisions.
 
- Game-localization QA false-positive filter that reads Xbench Excel reports and uses an LLM to classify false positives.
+## Review your first report
 
-## Key Capabilities
+1. On Windows, double-click `run.bat` and leave the terminal open. The launcher can install the runtime on the first run.
+2. In **参数设置** (Settings), enter the API key, base URL and model. Select **应用并测试连接**. Settings apply to this session. Use a provider approved for the text in your reports.
+3. Open **误报筛查**, upload the `.xls` or `.xlsx` report and select **开始筛查**. Rename files with the same stem before uploading both formats.
+4. Check the flagged rows before delivery. Download the filtered workbook, the analysis summary or a ZIP of all results. Exports use `.xlsx` and leave the input intact.
 
-- Evaluates Xbench QA entries one by one.
-- Outputs filtered reports and analysis workbooks.
-- Targets game-localization QA review workflows.
+For manual setup, run these commands from the repository root in a Python environment. If `config.py` is missing, first copy `config_template.py` to `config.py`.
 
-## Usage
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run ui/app.py
+```
 
- Prepare the Xbench Excel report, API configuration, and output directory as described below.
+See [usage and troubleshooting in Chinese](使用说明.txt).
 
- Setup, operation, and recovery: [Usage notes (Chinese)](使用说明.txt) or the in-app usage guide.
-
-### 2026-10-21 update
+<details>
+<summary>Workbook compatibility and changes in the October 2026 release</summary>
 
 - Detects the outer OLE workbook before testing for ZIP content. This prevents XLS files containing embedded theme ZIPs from being misidentified as XLSX and failing with `File contains no valid workbook part`.
 - Supports Excel 97–2003 `.xls` and `.xlsx` Xbench reports. Legacy workbooks are converted before review; exports use `.xlsx`, retaining report text, rich-text highlights, and common cell formatting.
@@ -32,21 +35,9 @@ English | [中文](README_ZH.md)
 - Running tasks lock upload/restart/reset actions. File failures are reported independently and do not block later files.
 - Settings require an explicit Apply action and last for the current session. Connection checks have a 15-second timeout with no automatic retries.
 
-## Notes
+</details>
 
- LLM classifications should be spot-checked by QA/localization staff.
-
-## Command and Configuration Reference
-
-The following code blocks keep commands, paths, filenames, and configuration keys literal; explanatory comments are translated for the English README.
-
-```
-run.bat
-```
-
-```
-streamlit run ui/app.py
-```
+## Project layout
 
 ```
 fp-filter/
@@ -77,6 +68,10 @@ fp-filter/
     ├── report/          historical test reports
     └── 已导入/           case data waiting to be imported
 ```
+
+## Experimental retrieval example
+
+The UI workflow above does not require a case database. This example needs a populated SQLite database, a FAISS index and separate model settings.
 
 ```python
 from rag.engine import RAGEngine
