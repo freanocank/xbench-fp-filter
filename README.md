@@ -15,6 +15,8 @@ Review an Xbench QA report when you **don’t yet know which rows are false posi
 3. Open **误报筛查**, upload the `.xls` or `.xlsx` report and select **开始筛查**. Rename files with the same stem before uploading both formats.
 4. Check the flagged rows before delivery. Download the filtered workbook, the analysis summary or a ZIP of all results. Exports use `.xlsx` and leave the input intact.
 
+For illustrated instructions in Chinese, download the [PM guide](docs/PM使用指南_Xbench误报筛查.html) and open the HTML file in a browser.
+
 For manual setup, run these commands from the repository root in a Python environment. If `config.py` is missing, first copy `config_template.py` to `config.py`.
 
 ```sh
